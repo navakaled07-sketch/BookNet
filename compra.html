@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookNet</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #fff;
+      color: #000;
+    }
+
+    /* --- ENCABEZADO --- */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      border-bottom: 2px solid #000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 1.3rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 40px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #000;
+      font-weight: 500;
+    }
+
+    nav a.active {
+      font-weight: 700;
+    }
+
+    /* --- CONTENEDOR PRINCIPAL --- */
+    .main-content {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      padding: 80px;
+    }
+
+    .card {
+      width: 350px;
+      height: 420px;
+      border-radius: 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .card.black {
+      background-color: #000;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .card.black:hover {
+      transform: scale(1.03);
+    }
+
+    .card.black img {
+      width: 150px;
+      margin-top: 30px;
+      filter: invert(1);
+    }
+
+    .card.gray {
+      background-color: #555;
+      color: #fff;
+    }
+
+    .card.gray img {
+      width: 220px;
+      margin: 30px 0;
+      border-radius: 6px;
+      box-shadow: 5px 5px 10px rgba(0,0,0,0.4);
+    }
+
+    .price {
+      font-size: 1.2rem;
+      color: #e2e2e2;
+    }
+
+    /* --- SECCIÓN DE MÁS LIBROS --- */
+    #mas-libros {
+      padding: 60px 40px;
+      background-color: #f5f5f5;
+      text-align: center;
+    }
+
+    #mas-libros h2 {
+      font-size: 2rem;
+      margin-bottom: 40px;
+    }
+
+    .books-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .smallbook {
+      width: 180px;
+      background-color: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 10px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .smallbook:hover {
+      transform: scale(1.05);
+    }
+
+    .smallbook img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .smallbook div {
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    .smallbook .price {
+      color: #777;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">📖 BookNet</div>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#" class="active">Content</a></li>
+        <li><a href="#">Others</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- SECCIÓN PRINCIPAL -->
+  <section class="main-content">
+    <div class="card black" id="btn-mas-libros">
+      <h2>MAS LIBROS<br>AQUI ABAJO</h2>
+      <img src="logo.jpeg" alt="Ícono de libro" />
+    </div>
+
+    <div class="card gray">
+      <h2>DIARIO DE ANNA FRANKK</h2>
+      <img src="diario.jpeg" alt="Diario de Anna Frnak" />
+      <div class="price">200$</div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN DE MÁS LIBROS -->
+  <section id="mas-libros">
+    <h2>Más Libros</h2>
+    <div class="books-grid">
+      <article class="smallbook">
+        <img src="diario.jpeg" alt="Diario Anna Frank" />
+        <div>Diario de Anna Frank</div>
+        <div class="price">200$</div>
+      </article>
+
+      <article class="smallbook">
+        <img src="harrypotter.jpg" alt="Harry Potter" />
+        <div>Harry Potter</div>
+        <div class="price">250$</div>
+      </article>
+
+      <article class="smallbook">
+        <img src="hobbit.jpg" alt="El Hobbit" />
+        <div>El Hobbit</div>
+        <div class="price">230$</div>
+      </article>
+    </div>
+  </section>
+
+  <script>
+    // JS para hacer scroll suave al dar clic en la tarjeta negra
+    document.getElementById("btn-mas-libros").addEventListener("click", () => {
+      document.getElementById("mas-libros").scrollIntoView({ behavior: "smooth" });
+    });
+  </script>
+
+</body>
+</html>

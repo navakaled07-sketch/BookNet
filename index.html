@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookNet — Contenido Moderno</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #7d7b7b;
+      --bg-light: #f5f7fa;
+      --text-dark: #222;
+      --white: #fff;
+      --gray: #888;
+      --radius: 20px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* Hero con video de fondo */
+    .hero {
+      position: relative;
+      height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .hero video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      filter: brightness(70%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 20px;
+      animation: fadeInUp 1.5s ease;
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      letter-spacing: 2px;
+    }
+
+    .hero-content p {
+      margin-top: 10px;
+      font-size: 1.2rem;
+    }
+
+    @keyframes fadeInUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* NAVBAR */
+    header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      z-index: 2;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* CONTENIDO PRINCIPAL */
+    main {
+      padding: 80px 60px;
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 600;
+      margin-bottom: 40px;
+      color: var(--text-dark);
+    }
+
+    /* Catálogo de libros */
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      justify-items: center;
+    }
+
+    .book-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .book-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .book-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+    }
+
+    .book-info {
+      padding: 15px 20px;
+      text-align: center;
+    }
+
+    .book-info h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .book-info p {
+      color: var(--gray);
+      margin-top: 6px;
+    }
+
+    /* BESTSELLER */
+    .bestseller {
+      margin-top: 80px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+      background: linear-gradient(120deg, #ffffff, #e9eef5);
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .bestseller img {
+      width: 280px;
+      height: 380px;
+      border-radius: var(--radius);
+      object-fit: cover;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      transition: transform 0.4s;
+    }
+
+    .bestseller img:hover {
+      transform: scale(1.05);
+    }
+
+    .bestseller-info {
+      flex: 1;
+    }
+
+    .bestseller-info h2 {
+      font-size: 2rem;
+      color: var(--primary);
+    }
+
+    .bestseller-info p {
+      margin-top: 10px;
+      color: var(--text-dark);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #fff;
+      padding: 30px;
+      text-align: center;
+      color: #555;
+      font-weight: 500;
+      margin-top: 60px;
+      border-top: 1px solid #ddd;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header { padding: 20px 30px; }
+      .hero-content h1 { font-size: 2.2rem; }
+      .bestseller { flex-direction: column; text-align: center; }
+      .bestseller img { width: 220px; height: 320px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO con video -->
+  <section class="hero">
+    <video autoplay muted loop>
+      <source src="media/fondo.mp4" type="video/mp4">
+      Tu navegador no soporta video HTML5.
+    </video>
+    <header>
+      <div class="brand">
+        <img src="logo.jpeg" alt="Logo" style="width:50px;height:50px;border-radius:50%;">
+        BookNet
+      </div>
+      <nav>
+        <ul>
+         <li><a href="#" class="">Inicio</a></li>
+          <li><a href="Accseso.html">Perfil</a></li>
+          <li><a href="#" class="active">Contenido</a></li>
+          <li><a href="usuario.html">Usuario</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="hero-content">
+      <h1>Bienvenido a BookNet</h1>
+      <p>Descubre lo más nuevo y popular del mundo literario</p>
+    </div>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main>
+    <h2 class="section-title">Catálogo Destacado</h2>
+    <div class="book-grid">
+      <div class="book-card">
+        <img src="damion.jpeg" alt="Damian">
+        <div class="book-info">
+          <h3>Damian</h3>
+          <p>$240 MXN</p>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <img src="principito.jpeg" alt="Hábitos Atómicos">
+        <div class="book-info">
+          <h3>El Principito</h3>
+          <p>$200 MXN</p>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <img src="atomico.jpeg" alt="Hábitos Atómicos">
+        <div class="book-info">
+          <h3>Hábitos Atómicos</h3>
+          <p>$200 MXN</p>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <img src="diario.jpeg" alt="Hábitos Atómicos">
+        <div class="book-info">
+          <h3>Dirio Anna Frank</h3>
+          <p>$230 MXN</p>
+        </div>
+      </div>
+
+
+      <div class="book-card">
+        <img src="harry.jpeg" alt="Harry Potter">
+        <div class="book-info">
+          <h3>Harry Potter</h3>
+          <p>$320 MXN</p>
+        </div>
+      </div>
+    </div>
+
+    
+    <!-- BESTSELLER -->
+<section class="bestseller">
+      <img src="alambre.jpeg" alt="Alas de Sangre">
+      <div class="bestseller-info">
+        <h2>El Más Vendido: Alas de Sangre</h2>
+        <p>Una mezcla de fantasía y aventura que ha conquistado a millones de lectores en todo el mundo. Un título imprescindible en cualquier colección.</p>
+      </div>
+    </section>
+  </main>
+
+    <section class="bestseller">
+      <img src="WhatsApp Image 2025-10-15 at 17.56.14.jpeg" alt="Alas de Sangre">
+      <div class="bestseller-info">
+        <h2>Una Novedad: Joven del Apocalipsis</h2>
+        <p>Una mezcla de un mundo postapocaliptico y la cultura mexicana, donde un joven busca lo que una vez perdio ante todo el caos que hay en el mundo, el y sus amigos viviran una gran aventura.</p>
+      </div>
+    </section>
+  </main>
+
+  <section class="bestseller">
+      <img src="alambre.jpeg" alt="Alas de Sangre">
+      <div class="bestseller-info">
+        <h2>El Más Vendido: Alas de Sangre</h2>
+        <p>Una mezcla de fantasía y aventura que ha conquistado a millones de lectores en todo el mundo. Un título imprescindible en cualquier colección.</p>
+      </div>
+    </section>
+  </main>
+
+  <section class="bestseller">
+      <img src="alambre.jpeg" alt="Alas de Sangre">
+      <div class="bestseller-info">
+        <h2>El Más Vendido: Alas de Sangre</h2>
+        <p>Una mezcla de fantasía y aventura que ha conquistado a millones de lectores en todo el mundo. Un título imprescindible en cualquier colección.</p>
+      </div>
+    </section>
+  </main>
+
+  
+
+
+  <!-- FOOTER -->
+  <footer>
+    <p>BookNet © 2025 — Tu librería moderna en línea</p>
+  </footer>
+
+</body>
+</html>

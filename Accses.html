@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil de Usuario</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to right, #2575fc, #6a11cb);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .profile-container {
+            background-color: #fff;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .profile-item {
+            text-align: left;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+
+        .profile-item span {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #6a11cb;
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #2575fc;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-container">
+        <h2>Perfil de Usuario</h2>
+        <div class="profile-item"><span>ID:</span> <span id="profile-id"></span></div>
+        <div class="profile-item"><span>Nombre:</span> <span id="profile-nombre"></span></div>
+        <div class="profile-item"><span>País:</span> <span id="profile-pais"></span></div>
+        <div class="profile-item"><span>Estado:</span> <span id="profile-estado"></span></div>
+        <div class="profile-item"><span>Ciudad:</span> <span id="profile-ciudad"></span></div>
+        <div class="profile-item"><span>Género:</span> <span id="profile-genero"></span></div>
+        <div class="profile-item"><span>Edad:</span> <span id="profile-edad"></span></div>
+        <div class="profile-item"><span>Email:</span> <span id="profile-email"></span></div>
+        
+        <button class="btn" onclick="goBack()">Cerrar sesión</button>
+    </div>
+
+    <script>
+        // Obtener usuario de LocalStorage
+        const usuario = JSON.parse(localStorage.getItem('usuario'));
+
+        if(usuario) {
+            document.getElementById('profile-id').textContent = usuario.id;
+            document.getElementById('profile-nombre').textContent = usuario.nombre;
+            document.getElementById('profile-pais').textContent = usuario.pais;
+            document.getElementById('profile-estado').textContent = usuario.estado;
+            document.getElementById('profile-ciudad').textContent = usuario.ciudad;
+            document.getElementById('profile-genero').textContent = usuario.genero;
+            document.getElementById('profile-edad').textContent = usuario.edad;
+            document.getElementById('profile-email').textContent = usuario.email;
+        } else {
+            alert('No hay datos de usuario guardados. Serás redirigido al acceso.');
+            window.location.href = 'Acceso.html'; // Redirige al login si no hay datos
+        }
+
+        // Función para cerrar sesión y volver al acceso
+        function goBack() {
+            window.location.href = 'Acceso.html';
+        }
+    </script>
+
+</body>
+</html>
